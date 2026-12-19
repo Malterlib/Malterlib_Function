@@ -34,7 +34,7 @@ namespace NMib::NFunction::NPrivate
 			CData &operator = (CData &&_Other);
 			CData &operator = (CData const &_Other);
 
-			void *m_pImpl;
+			DMibOwnedPart void *m_pImpl;
 			FCallType0 *m_pCall;
 			CVTable const *m_pVTable;
 		};
@@ -90,7 +90,7 @@ namespace NMib::NFunction::NPrivate
 		void fp_Duplicate(typename TCGetDuplicateSignature<tf_bMove>::CType _Other);
 
 		mark_nodebug only_parameters_aliased return_not_aliased inline_small void *fp_GetImpl();
-		mark_nodebug only_parameters_aliased return_not_aliased inline_small void *fp_GetImpl() const;
+		DMibReturnsPart() mark_nodebug only_parameters_aliased return_not_aliased inline_small void *fp_GetImpl() const;
 		mark_nodebug only_parameters_aliased return_not_aliased inline_small void *fp_GetFunctor() const;
 		mark_nodebug only_parameters_aliased return_not_aliased inline_small void *fp_GetFunctorUnsafe() const;
 		mark_nodebug inline_small CVTable const *fp_VTable() const;
@@ -144,7 +144,7 @@ namespace NMib::NFunction::NPrivate
 			CData &operator = (CData &&_Other);
 			CData &operator = (CData const &_Other);
 
-			CImplementationData *m_pImp;
+			DMibOwnedPart CImplementationData *m_pImp;
 		};
 
 		template <typename t_CFunctor>
@@ -184,7 +184,7 @@ namespace NMib::NFunction::NPrivate
 		bool fp_IsDefault() const;
 		void fp_SetDefault();
 		mark_nodebug only_parameters_aliased return_not_aliased inline_small void *fp_GetImpl();
-		mark_nodebug only_parameters_aliased return_not_aliased inline_small void *fp_GetImpl() const;
+		DMibReturnsPart() mark_nodebug only_parameters_aliased return_not_aliased inline_small void *fp_GetImpl() const;
 		mark_nodebug only_parameters_aliased return_not_aliased inline_small void *fp_GetFunctor() const;
 		mark_nodebug only_parameters_aliased return_not_aliased inline_small void *fp_GetFunctorUnsafe() const;
 		mark_nodebug inline_small CVTable const *fp_VTable() const;
@@ -318,7 +318,7 @@ namespace NMib::NFunction::NPrivate
 		void fp_Assign(tf_CFunction &&_Function);
 
 		mark_nodebug only_parameters_aliased return_not_aliased inline_small uint8 *fp_GetImpl();
-		mark_nodebug only_parameters_aliased return_not_aliased inline_small uint8 *fp_GetImpl() const;
+		DMibUnverified DMibReturnsPart() mark_nodebug only_parameters_aliased return_not_aliased inline_small uint8 *fp_GetImpl() const;
 		mark_nodebug only_parameters_aliased return_not_aliased inline_small uint8 *fp_GetFunctor() const;
 		mark_nodebug only_parameters_aliased return_not_aliased inline_small uint8 *fp_GetFunctorUnsafe() const;
 		mark_nodebug inline_small CVTable const *fp_VTable() const;
@@ -428,7 +428,7 @@ namespace NMib::NFunction::NPrivate
 		void fp_Assign(tf_CFunction &&_Function);
 
 		mark_nodebug only_parameters_aliased return_not_aliased inline_small uint8 *fp_GetImpl();
-		mark_nodebug only_parameters_aliased return_not_aliased inline_small uint8 *fp_GetImpl() const;
+		DMibUnverified DMibReturnsPart() mark_nodebug only_parameters_aliased return_not_aliased inline_small uint8 *fp_GetImpl() const;
 		mark_nodebug only_parameters_aliased return_not_aliased inline_small uint8 *fp_GetFunctor() const;
 		mark_nodebug only_parameters_aliased return_not_aliased inline_small uint8 *fp_GetFunctorUnsafe() const;
 		mark_nodebug inline_small CVTable const *fp_VTable() const;

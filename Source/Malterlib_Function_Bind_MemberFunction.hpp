@@ -63,21 +63,21 @@ namespace NMib::NFunction
 	template <typename ...tfp_CParams>
 	mark_artificial inline_always auto TCMemberFunctionFunctor<t_FFunctionMemberPointer>::operator () (CClass &_Reference, tfp_CParams && ...p_Params) const -> CReturn
 	{
-		return (_Reference.*fg_RemoveQualifiers(mp_fFunction))(fg_Forward<tfp_CParams>(p_Params)...);
+		return (_Reference.*mp_fFunction)(fg_Forward<tfp_CParams>(p_Params)...);
 	}
 
 	template <typename t_FFunctionMemberPointer>
 	template <typename ...tfp_CParams>
 	mark_artificial inline_always auto TCMemberFunctionFunctor<t_FFunctionMemberPointer>::operator () (CClass const &_Reference, tfp_CParams && ...p_Params) const -> CReturn
 	{
-		return (_Reference.*fg_RemoveQualifiers(mp_fFunction))(fg_Forward<tfp_CParams>(p_Params)...);
+		return (_Reference.*mp_fFunction)(fg_Forward<tfp_CParams>(p_Params)...);
 	}
 
 	template <typename t_FFunctionMemberPointer>
 	template <typename tf_CPtr, typename ...tfp_CParams>
 	mark_artificial inline_always auto TCMemberFunctionFunctor<t_FFunctionMemberPointer>::operator () (tf_CPtr &&_Object, tfp_CParams && ...p_Params) const -> CReturn
 	{
-		return (_Object->*fg_RemoveQualifiers(mp_fFunction))(fg_Forward<tfp_CParams>(p_Params)...);
+		return (_Object->*mp_fFunction)(fg_Forward<tfp_CParams>(p_Params)...);
 	}
 
 	template <typename t_FFunctionMemberPointer, typename t_CThis>
@@ -137,7 +137,7 @@ namespace NMib::NFunction
 	template <typename ...tfp_CParams>
 	mark_artificial inline_always auto TCMemberFunctionBoundFunctor<t_FFunctionMemberPointer, t_CThis>::operator () (tfp_CParams && ...p_Params) const -> CReturn
 	{
-		return (const_cast<t_CThis>(mp_pThis)->*fg_RemoveQualifiers(mp_fFunction))(fg_Forward<tfp_CParams>(p_Params)...);
+		return (const_cast<t_CThis>(mp_pThis)->*mp_fFunction)(fg_Forward<tfp_CParams>(p_Params)...);
 	}
 
 	template <typename t_FFunctionMemberPointer, typename t_CThis>
