@@ -168,7 +168,7 @@ namespace NMib::NFunction
 			>
 			= true ///< @hidden
 		>
-		TCFunction(tf_CFunction &&_Function);
+		TCFunction(DMibKeepsArgument tf_CFunction &&_Function);
 
 		/// \copydoc NMib::NFunction::DoxyInternal_Function_CopyAssignment
 		TCFunction &operator = (TCFunction const &_fOther) = default;
@@ -272,7 +272,7 @@ namespace NMib::NFunction
 			>
 			= true ///< @hidden
 		>
-		TCFunctionFastCall(tf_CFunction &&_Function);
+		TCFunctionFastCall(DMibKeepsArgument tf_CFunction &&_Function);
 
 		/// \copydoc NMib::NFunction::DoxyInternal_Function_CopyAssignment
 		TCFunctionFastCall &operator = (TCFunctionFastCall const &_fOther) = default;
@@ -350,7 +350,7 @@ namespace NMib::NFunction
 			>
 			= true ///< @hidden
 		>
-		TCFunctionSmall(tf_CFunction &&_Function);
+		TCFunctionSmall(DMibKeepsArgument tf_CFunction &&_Function);
 
 		/// \copydoc NMib::NFunction::DoxyInternal_Function_CopyAssignment
 		TCFunctionSmall &operator = (TCFunctionSmall const &_fOther) = default;
@@ -432,7 +432,7 @@ namespace NMib::NFunction
 			>
 			= true ///< @hidden
 		>
-		TCFunctionNoAlloc(tf_CFunction &&_Function);
+		TCFunctionNoAlloc(DMibKeepsArgument tf_CFunction &&_Function);
 
 		/// \copydoc NMib::NFunction::DoxyInternal_Function_CopyAssignment
 		TCFunctionNoAlloc &operator = (TCFunctionNoAlloc const &_fOther) = default;

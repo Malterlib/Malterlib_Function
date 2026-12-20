@@ -36,7 +36,7 @@ namespace NMib::NFunction
 			, bool
 		>
 	>
-	inline TCFunction<t_CFunction, tp_COptions...>::TCFunction(tf_CFunction &&_Function)
+	inline TCFunction<t_CFunction, tp_COptions...>::TCFunction(DMibKeepsArgument tf_CFunction &&_Function)
 		: CSuper(fg_Forward<tf_CFunction>(_Function))
 	{
 	}
@@ -91,7 +91,7 @@ namespace NMib::NFunction
 			, bool
 		>
 	>
-	inline TCFunctionFastCall<t_CFunction, tp_COptions...>::TCFunctionFastCall(tf_CFunction &&_Function)
+	inline TCFunctionFastCall<t_CFunction, tp_COptions...>::TCFunctionFastCall(DMibKeepsArgument tf_CFunction &&_Function)
 		: CSuper(fg_Forward<tf_CFunction>(_Function))
 	{
 	}
@@ -146,7 +146,7 @@ namespace NMib::NFunction
 			, bool
 		>
 	>
-	inline TCFunctionSmall<t_CFunction, tp_COptions...>::TCFunctionSmall(tf_CFunction &&_Function)
+	inline TCFunctionSmall<t_CFunction, tp_COptions...>::TCFunctionSmall(DMibKeepsArgument tf_CFunction &&_Function)
 		: CSuper(fg_Forward<tf_CFunction>(_Function))
 	{
 	}
@@ -194,7 +194,7 @@ namespace NMib::NFunction
 			, bool
 		>
 	>
-	inline TCFunctionNoAlloc<t_CFunction, tp_COptions...>::TCFunctionNoAlloc(tf_CFunction &&_Function)
+	inline TCFunctionNoAlloc<t_CFunction, tp_COptions...>::TCFunctionNoAlloc(DMibKeepsArgument tf_CFunction &&_Function)
 		: CSuper(fg_Forward<tf_CFunction>(_Function))
 	{
 	}
