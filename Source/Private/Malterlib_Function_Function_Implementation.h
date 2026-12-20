@@ -76,7 +76,7 @@ namespace NMib::NFunction::NPrivate
 		void fp_MoveAssign(TCFunctionBase &&_Other);
 
 		template <typename tf_CObject, typename tf_CParam>
-		tf_CObject *fp_ConstructObject(tf_CParam &&_Param);
+		DMibConstructsInPlace tf_CObject *fp_ConstructObject(tf_CParam &&_Param);
 
 		template <typename tf_CFunction>
 		void fp_Construct(tf_CFunction &&_Function);
@@ -255,28 +255,28 @@ namespace NMib::NFunction::NPrivate
 		struct TCConstructInternal
 		{
 			template <typename tf_CFunction>
-			static void fs_Perform(TCFunctionNoAllocBaseSeparateCall &_This, tf_CFunction &&_Function);
+			static void fs_Perform(DMibConstructsInPlace TCFunctionNoAllocBaseSeparateCall &_This, tf_CFunction &&_Function);
 		};
 
 		template <typename t_CDummy>
 		struct TCConstructInternal<true, true, t_CDummy>
 		{
 			template <typename tf_CFunction>
-			static void fs_Perform(TCFunctionNoAllocBaseSeparateCall &_This, tf_CFunction &&_Function);
+			static void fs_Perform(DMibConstructsInPlace TCFunctionNoAllocBaseSeparateCall &_This, tf_CFunction &&_Function);
 		};
 
 		template <bool t_bMustAlloc, bool t_bAllowAlloc, typename t_CDummy = void>
 		struct TCAssignInternal
 		{
 			template <typename tf_CFunction>
-			static void fs_Perform(TCFunctionNoAllocBaseSeparateCall &_This, tf_CFunction &&_Function);
+			static void fs_Perform(DMibConstructsInPlace TCFunctionNoAllocBaseSeparateCall &_This, tf_CFunction &&_Function);
 		};
 
 		template <typename t_CDummy>
 		struct TCAssignInternal<true, true, t_CDummy>
 		{
 			template <typename tf_CFunction>
-			static void fs_Perform(TCFunctionNoAllocBaseSeparateCall &_This, tf_CFunction &&_Function);
+			static void fs_Perform(DMibConstructsInPlace TCFunctionNoAllocBaseSeparateCall &_This, tf_CFunction &&_Function);
 		};
 
 		template <umint t_iCall, typename t_CDummmy = void>
@@ -307,7 +307,7 @@ namespace NMib::NFunction::NPrivate
 		void fp_MoveAssign(TCFunctionNoAllocBaseSeparateCall &&_Other);
 
 		template <typename tf_CObject, typename tf_CParam>
-		tf_CObject *fp_ConstructObject(tf_CParam &&_Param);
+		DMibConstructsInPlace tf_CObject *fp_ConstructObject(tf_CParam &&_Param);
 
 		template <typename tf_CFunction>
 		void fp_Construct(tf_CFunction &&_Function);
@@ -371,28 +371,28 @@ namespace NMib::NFunction::NPrivate
 		struct TCConstructInternal
 		{
 			template <typename tf_CFunction>
-			static void fs_Perform(TCFunctionNoAllocBase &_This, tf_CFunction &&_Function);
+			static void fs_Perform(DMibConstructsInPlace TCFunctionNoAllocBase &_This, tf_CFunction &&_Function);
 		};
 
 		template <typename t_CDummy>
 		struct TCConstructInternal<true, true, t_CDummy>
 		{
 			template <typename tf_CFunction>
-			static void fs_Perform(TCFunctionNoAllocBase &_This, tf_CFunction &&_Function);
+			static void fs_Perform(DMibConstructsInPlace TCFunctionNoAllocBase &_This, tf_CFunction &&_Function);
 		};
 
 		template <bool t_bMustAlloc, bool t_bAllowAlloc, typename t_CDummy = void>
 		struct TCAssignInternal
 		{
 			template <typename tf_CFunction>
-			static void fs_Perform(TCFunctionNoAllocBase &_This, tf_CFunction &&_Function);
+			static void fs_Perform(DMibConstructsInPlace TCFunctionNoAllocBase &_This, tf_CFunction &&_Function);
 		};
 
 		template <typename t_CDummy>
 		struct TCAssignInternal<true, true, t_CDummy>
 		{
 			template <typename tf_CFunction>
-			static void fs_Perform(TCFunctionNoAllocBase &_This, tf_CFunction &&_Function);
+			static void fs_Perform(DMibConstructsInPlace TCFunctionNoAllocBase &_This, tf_CFunction &&_Function);
 		};
 
 		template <umint t_iCall>
@@ -417,7 +417,7 @@ namespace NMib::NFunction::NPrivate
 		void fp_MoveAssign(TCFunctionNoAllocBase &&_Other);
 
 		template <typename tf_CObject, typename tf_CParam>
-		tf_CObject *fp_ConstructObject(tf_CParam &&_Param);
+		DMibConstructsInPlace tf_CObject *fp_ConstructObject(tf_CParam &&_Param);
 
 		template <typename tf_CFunction>
 		void fp_Construct(tf_CFunction &&_Function);

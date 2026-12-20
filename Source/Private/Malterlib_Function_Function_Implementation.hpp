@@ -775,7 +775,7 @@ namespace NMib::NFunction::NPrivate
 	template <typename tf_CFunction>
 	void TCFunctionNoAllocBaseSeparateCall<t_CFOpts>::TCConstructInternal<t_bMustAlloc, t_bAllowAlloc, t_CDummy>::fs_Perform
 		(
-			TCFunctionNoAllocBaseSeparateCall &_This
+			DMibConstructsInPlace TCFunctionNoAllocBaseSeparateCall &_This
 			, tf_CFunction &&_Function
 		)
 	{
@@ -793,7 +793,11 @@ namespace NMib::NFunction::NPrivate
 	template <typename t_CFOpts>
 	template <typename t_CDummy>
 	template <typename tf_CFunction>
-	void TCFunctionNoAllocBaseSeparateCall<t_CFOpts>::TCConstructInternal<true, true, t_CDummy>::fs_Perform(TCFunctionNoAllocBaseSeparateCall &_This, tf_CFunction &&_Function)
+	void TCFunctionNoAllocBaseSeparateCall<t_CFOpts>::TCConstructInternal<true, true, t_CDummy>::fs_Perform
+		(
+			DMibConstructsInPlace TCFunctionNoAllocBaseSeparateCall &_This
+			, tf_CFunction &&_Function
+		)
 	{
 		using CUniquePointer = TCConditional
 			<
@@ -831,7 +835,11 @@ namespace NMib::NFunction::NPrivate
 	template <typename t_CFOpts>
 	template <bool t_bMustAlloc, bool t_bAllowAlloc, typename t_CDummy>
 	template <typename tf_CFunction>
-	void TCFunctionNoAllocBaseSeparateCall<t_CFOpts>::TCAssignInternal<t_bMustAlloc, t_bAllowAlloc, t_CDummy>::fs_Perform(TCFunctionNoAllocBaseSeparateCall &_This, tf_CFunction &&_Function)
+	void TCFunctionNoAllocBaseSeparateCall<t_CFOpts>::TCAssignInternal<t_bMustAlloc, t_bAllowAlloc, t_CDummy>::fs_Perform
+		(
+			DMibConstructsInPlace TCFunctionNoAllocBaseSeparateCall &_This
+			, tf_CFunction &&_Function
+		)
 	{
 		using CImpl = typename TCDetermineImpl<NTraits::TCRemoveReferenceStorable<tf_CFunction>, CFunctionDefinition>::CType;
 
@@ -852,7 +860,11 @@ namespace NMib::NFunction::NPrivate
 	template <typename t_CFOpts>
 	template <typename t_CDummy>
 	template <typename tf_CFunction>
-	void TCFunctionNoAllocBaseSeparateCall<t_CFOpts>::TCAssignInternal<true, true, t_CDummy>::fs_Perform(TCFunctionNoAllocBaseSeparateCall &_This, tf_CFunction &&_Function)
+	void TCFunctionNoAllocBaseSeparateCall<t_CFOpts>::TCAssignInternal<true, true, t_CDummy>::fs_Perform
+		(
+			DMibConstructsInPlace TCFunctionNoAllocBaseSeparateCall &_This
+			, tf_CFunction &&_Function
+		)
 	{
 		using CUniquePointer = TCConditional
 			<
@@ -1083,7 +1095,7 @@ namespace NMib::NFunction::NPrivate
 	template <typename t_CFOpts>
 	template <bool t_bMustAlloc, bool t_bAllowAlloc, typename t_CDummy>
 	template <typename tf_CFunction>
-	void TCFunctionNoAllocBase<t_CFOpts>::TCConstructInternal<t_bMustAlloc, t_bAllowAlloc, t_CDummy>::fs_Perform(TCFunctionNoAllocBase &_This, tf_CFunction &&_Function)
+	void TCFunctionNoAllocBase<t_CFOpts>::TCConstructInternal<t_bMustAlloc, t_bAllowAlloc, t_CDummy>::fs_Perform(DMibConstructsInPlace TCFunctionNoAllocBase &_This, tf_CFunction &&_Function)
 	{
 		using CImpl = typename TCDetermineImpl<NTraits::TCRemoveReferenceStorable<tf_CFunction>, CFunctionDefinition>::CType;
 
@@ -1097,7 +1109,7 @@ namespace NMib::NFunction::NPrivate
 	template <typename t_CFOpts>
 	template <typename t_CDummy>
 	template <typename tf_CFunction>
-	void TCFunctionNoAllocBase<t_CFOpts>::TCConstructInternal<true, true, t_CDummy>::fs_Perform(TCFunctionNoAllocBase &_This, tf_CFunction &&_Function)
+	void TCFunctionNoAllocBase<t_CFOpts>::TCConstructInternal<true, true, t_CDummy>::fs_Perform(DMibConstructsInPlace TCFunctionNoAllocBase &_This, tf_CFunction &&_Function)
 	{
 		using CUniquePointer = TCConditional
 			<
@@ -1133,7 +1145,7 @@ namespace NMib::NFunction::NPrivate
 	template <typename t_CFOpts>
 	template <bool t_bMustAlloc, bool t_bAllowAlloc, typename t_CDummy>
 	template <typename tf_CFunction>
-	void TCFunctionNoAllocBase<t_CFOpts>::TCAssignInternal<t_bMustAlloc, t_bAllowAlloc, t_CDummy>::fs_Perform(TCFunctionNoAllocBase &_This, tf_CFunction &&_Function)
+	void TCFunctionNoAllocBase<t_CFOpts>::TCAssignInternal<t_bMustAlloc, t_bAllowAlloc, t_CDummy>::fs_Perform(DMibConstructsInPlace TCFunctionNoAllocBase &_This, tf_CFunction &&_Function)
 	{
 		using CImpl = typename TCDetermineImpl<NTraits::TCRemoveReferenceStorable<tf_CFunction>, CFunctionDefinition>::CType;
 
@@ -1151,7 +1163,7 @@ namespace NMib::NFunction::NPrivate
 	template <typename t_CFOpts>
 	template <typename t_CDummy>
 	template <typename tf_CFunction>
-	void TCFunctionNoAllocBase<t_CFOpts>::TCAssignInternal<true, true, t_CDummy>::fs_Perform(TCFunctionNoAllocBase &_This, tf_CFunction &&_Function)
+	void TCFunctionNoAllocBase<t_CFOpts>::TCAssignInternal<true, true, t_CDummy>::fs_Perform(DMibConstructsInPlace TCFunctionNoAllocBase &_This, tf_CFunction &&_Function)
 	{
 		using CUniquePointer = TCConditional
 			<
