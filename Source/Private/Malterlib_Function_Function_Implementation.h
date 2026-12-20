@@ -335,7 +335,7 @@ namespace NMib::NFunction::NPrivate
 		FCallType0 *mp_pCall;
 		NStorage::TCBitStorePointer<CVTable const, 2> mp_pVTable;
 
-		alignas(t_CFOpts::CFunctionAllocOptions::mc_Alignment) uint8 mp_Storage[t_CFOpts::CFunctionAllocOptions::mc_MaxSize];
+		alignas(t_CFOpts::CFunctionAllocOptions::mc_Alignment) mutable uint8 mp_Storage[t_CFOpts::CFunctionAllocOptions::mc_MaxSize];
 
 	private:
 		using CNullFunction = TCImpl<TCNullFunctionImpl<CFunctionOptions::mc_bNoExcept>, t_CFOpts>;
@@ -444,7 +444,7 @@ namespace NMib::NFunction::NPrivate
 
 		NStorage::TCBitStorePointer<CVTable const, 2> mp_pVTable;
 
-		alignas(t_CFOpts::CFunctionAllocOptions::mc_Alignment) uint8 mp_Storage[t_CFOpts::CFunctionAllocOptions::mc_MaxSize];
+		alignas(t_CFOpts::CFunctionAllocOptions::mc_Alignment) mutable uint8 mp_Storage[t_CFOpts::CFunctionAllocOptions::mc_MaxSize];
 
 	private:
 		using CNullFunction = TCImpl<TCNullFunctionImpl<CFunctionOptions::mc_bNoExcept>, t_CFOpts>;
