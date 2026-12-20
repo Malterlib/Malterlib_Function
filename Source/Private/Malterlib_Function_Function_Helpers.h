@@ -15,7 +15,7 @@ namespace NMib::NFunction::NPrivate
 		using CType = TCConditional<NTraits::cIsReference<t_CParamType>, t_CParamType, NTraits::TCAddLValueReference<NTraits::TCAddConst<t_CParamType>>>;
 
 		template <typename tf_CType>
-		inline_small static CType fs_Forward(tf_CType &&_Type);
+		inline_small static CType fs_Forward(DMibForwardsArgument tf_CType &&_Type);
 	};
 
 	enum EQualifiers
