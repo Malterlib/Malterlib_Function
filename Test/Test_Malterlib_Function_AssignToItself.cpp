@@ -11,11 +11,11 @@ namespace
 		void f_DoTests();
 	};
 
-	template <typename tf_CFunction>
+	template <typename tf_FFunction>
 	void fg_TestAssignToItself()
 	{
 		int Value = 5;
-		tf_CFunction fFunction = [Value]
+		tf_FFunction fFunction = [Value]
 			{
 				return Value;
 			}
