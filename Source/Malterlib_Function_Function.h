@@ -187,7 +187,7 @@ namespace NMib::NFunction
 			>
 			= true ///< @hidden
 		>
-		TCFunction &operator = (tf_CFunction &&_Function);
+		TCFunction &operator = (DMibKeepsArgument tf_CFunction &&_Function);
 
 	private:
 		template <typename t_CFunction0>
@@ -291,7 +291,7 @@ namespace NMib::NFunction
 			>
 			= true ///< @hidden
 		>
-		TCFunctionFastCall &operator = (tf_CFunction &&_Function);
+		TCFunctionFastCall &operator = (DMibKeepsArgument tf_CFunction &&_Function);
 
 	private:
 		template <typename t_CFunction0>
@@ -369,7 +369,7 @@ namespace NMib::NFunction
 			>
 			= true ///< @hidden
 		>
-		TCFunctionSmall &operator = (tf_CFunction &&_Function);
+		TCFunctionSmall &operator = (DMibKeepsArgument tf_CFunction &&_Function);
 
 	private:
 		template <typename t_CFunction0>
@@ -451,7 +451,7 @@ namespace NMib::NFunction
 			>
 			= true ///< @hidden
 		>
-		TCFunctionNoAlloc &operator = (tf_CFunction &&_Function);
+		TCFunctionNoAlloc &operator = (DMibKeepsArgument tf_CFunction &&_Function);
 
 	private:
 		template <typename t_CFunction0>

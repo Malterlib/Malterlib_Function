@@ -569,7 +569,7 @@ namespace NMib::NFunction::NPrivate
 		TCFunctionImplementation &operator = (TCFunctionImplementation &&_Other);
 
 		template <typename tf_CFunction>
-		TCFunctionImplementation &operator = (tf_CFunction &&_Function);
+		TCFunctionImplementation &operator = (DMibKeepsArgument tf_CFunction &&_Function);
 
 		void f_Clear();
 		void const *f_GetFirstFunctionPointer() const;
@@ -616,7 +616,7 @@ namespace NMib::NFunction::NPrivate
 		TCFunctionImplementation &operator = (TCFunctionImplementation &&_Other);
 
 		template <typename tf_CFunction>
-		TCFunctionImplementation &operator = (tf_CFunction &&_Function);
+		TCFunctionImplementation &operator = (DMibKeepsArgument tf_CFunction &&_Function);
 
 		void f_Clear();
 		TCFunctionImplementation &operator = (CNullPtr _pNull);
@@ -664,7 +664,7 @@ namespace NMib::NFunction::NPrivate
 		TCFunctionImplementation &operator = (TCFunctionImplementation &&_Other);
 
 		template <typename tf_CFunction>
-		TCFunctionImplementation &operator = (tf_CFunction &&_Function);
+		TCFunctionImplementation &operator = (DMibKeepsArgument tf_CFunction &&_Function);
 
 		void f_Clear();
 		TCFunctionImplementation &operator = (CNullPtr _pNull);
@@ -711,7 +711,7 @@ namespace NMib::NFunction::NPrivate
 		TCFunctionImplementation &operator = (TCFunctionImplementation &&_Other);
 
 		template <typename tf_CFunction>
-		TCFunctionImplementation &operator = (tf_CFunction &&_Function);
+		TCFunctionImplementation &operator = (DMibKeepsArgument tf_CFunction &&_Function);
 
 		void f_Clear();
 		TCFunctionImplementation &operator = (CNullPtr _pNull);
