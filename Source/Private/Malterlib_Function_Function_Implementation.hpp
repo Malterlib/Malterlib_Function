@@ -220,7 +220,9 @@ namespace NMib::NFunction::NPrivate
 	template <bool tf_bMove>
 	void TCFunctionBase<t_CFOpts>::fp_Duplicate(typename TCGetDuplicateSignature<tf_bMove>::CType _Other)
 	{
-		if (&_Other == this)
+		if constexpr (tf_bMove)
+			DMibFastCheck(&_Other != this);
+		else if (&_Other == this)
 			return; // Letting go of the function first would leave nothing to copy
 
 		if (_Other.mp_Data.m_pImpl)
@@ -604,7 +606,9 @@ namespace NMib::NFunction::NPrivate
 	template <bool tf_bMove>
 	void TCFunctionSmallBase<t_CFOpts>::fp_Duplicate(typename TCGetDuplicateSignature<tf_bMove>::CType _Other)
 	{
-		if (&_Other == this)
+		if constexpr (tf_bMove)
+			DMibFastCheck(&_Other != this);
+		else if (&_Other == this)
 			return; // Letting go of the function first would leave nothing to copy
 
 		if (!_Other.fp_IsDefault())
@@ -734,7 +738,9 @@ namespace NMib::NFunction::NPrivate
 	template <bool tf_bMove>
 	void TCFunctionNoAllocBaseSeparateCall<t_CFOpts>::fp_Duplicate(typename TCGetDuplicateSignature<tf_bMove>::CType _Other)
 	{
-		if (&_Other == this)
+		if constexpr (tf_bMove)
+			DMibFastCheck(&_Other != this);
+		else if (&_Other == this)
 			return; // Letting go of the function first would leave nothing to copy
 
 		if (_Other.mp_pVTable.f_GetBits() != 2)
@@ -1060,7 +1066,9 @@ namespace NMib::NFunction::NPrivate
 	template <bool tf_bMove>
 	void TCFunctionNoAllocBase<t_CFOpts>::fp_Duplicate(typename TCGetDuplicateSignature<tf_bMove>::CType _Other)
 	{
-		if (&_Other == this)
+		if constexpr (tf_bMove)
+			DMibFastCheck(&_Other != this);
+		else if (&_Other == this)
 			return; // Letting go of the function first would leave nothing to copy
 
 		if (_Other.mp_pVTable.f_GetBits() != 2)
